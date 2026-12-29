@@ -313,7 +313,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     text-decoration:none;
 
     font-family:
-        Inter,
+        Poppins,
         Arial,
         sans-serif;
 
@@ -429,7 +429,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     text-decoration:none;
 
     font-family:
-        Inter,
+        Poppins,
         Arial,
         sans-serif;
 
@@ -780,7 +780,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     text-decoration:none;
 
     font-family:
-        Inter,
+        Poppins,
         Arial,
         sans-serif;
 
@@ -1079,7 +1079,6 @@ html{
   color: #fff;
 
   font-family:
-    Inter,
     Poppins,
     Arial,
     sans-serif;
@@ -3696,7 +3695,6 @@ html{
   color: #fff;
 
   font-family:
-    Inter,
     Poppins,
     Arial,
     sans-serif;
@@ -6319,7 +6317,6 @@ html{
   color: #fff;
 
   font-family:
-    Inter,
     Poppins,
     Arial,
     sans-serif;
@@ -8031,7 +8028,6 @@ html{
   color: #fff;
 
   font-family:
-    Inter,
     Poppins,
     Arial,
     sans-serif;
@@ -9285,7 +9281,6 @@ html{
   color: #fff;
 
   font-family:
-    Inter,
     Poppins,
     Arial,
     sans-serif;
@@ -11866,7 +11861,6 @@ body{
     background:var(--plm-bg);
     color:var(--plm-white);
     font-family:
-        Inter,
         Poppins,
         Arial,
         sans-serif;
@@ -11891,7 +11885,7 @@ body{
     overflow: clip;
     background: linear-gradient(180deg, #171922 0%, #1b1e2b 50%, #171922 100%);
     color: #fff;
-    font-family: Inter, Poppins, Arial, sans-serif;
+    font-family: Poppins, Arial, sans-serif;
 }
 
 .plm-dark-grid {
