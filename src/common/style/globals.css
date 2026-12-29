@@ -80,10 +80,6 @@ section,
 .plm-why-glow,
 .plm-why-glow-1,
 .plm-why-glow-2,
-.plm-pricing-glow,
-.plm-pricing-glow2,
-.plm-pricing-glow3,
-.plm-price-corner,
 .plm-faq-orb,
 .plm-faq-grid,
 .plm-cta-orb,
@@ -94,7 +90,6 @@ section,
 .plm-contact-orb,
 .plm-contact-orb-1,
 .plm-contact-orb-2,
-.plm-work-grid,
 .plm-services-transition,
 .plm3-ring,
 .plm3-core-inner {
@@ -120,9 +115,6 @@ section,
 .plm-why-glow-2 {
   background: radial-gradient(circle at center, rgba(99, 50, 200, 0.12) 0%, transparent 70%) !important;
 }
-.plm-pricing-glow,
-.plm-pricing-glow2,
-.plm-pricing-glow3,
 .plm-faq-orb,
 .plm-cta-orb,
 .plm-cta-orb-1,
@@ -161,8 +153,6 @@ section,
 ========================================================= */
 .plm-service-card,
 .plm-why-card,
-.plm-work-card,
-.plm-project,
 .plm-testimonial-card {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   will-change: transform;
@@ -175,9 +165,7 @@ section,
   border-color: rgba(139, 61, 255, 0.4) !important;
   box-shadow: 0 16px 36px -10px rgba(139, 61, 255, 0.25) !important;
 }
-.plm-why-card:hover,
-.plm-work-card:hover,
-.plm-project:hover {
+.plm-why-card:hover {
   transform: translateY(-5px) translateZ(0) !important;
   border-color: rgba(139, 61, 255, 0.35) !important;
   box-shadow: 0 12px 30px -8px rgba(139, 61, 255, 0.2) !important;

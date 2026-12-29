@@ -14,6 +14,81 @@ export default function PalmLightMediaLanding() {
     message: ""
   });
 
+  const projects = [
+    {
+      name: "GEIB",
+      field: "Construction",
+      place: "Oman",
+      text: "Company site for Global Energy Integrated Business, a Grade One civil construction and contracting company.",
+      url: "https://geiboman.com/",
+      image: "geiboman",
+      accent: "#e5b30b"
+    },
+    {
+      name: "Asim Trading",
+      field: "Automotive",
+      place: "Muscat, Oman",
+      text: "Site for an auto electronics lab that repairs ECUs and programs cars, with WhatsApp quotes one tap away.",
+      url: "https://asimtrading.com/",
+      image: "asimtrading",
+      accent: "#d9a514"
+    },
+    {
+      name: "Port Desk",
+      field: "Maritime",
+      place: "Port agency",
+      text: "Port agency, supply, surveys and logistics brought together in one site, led by a live-style operations radar.",
+      url: "https://portdesk.in/",
+      image: "portdesk",
+      accent: "#e0322f"
+    },
+    {
+      name: "Tenglobe",
+      field: "Marine surveys",
+      place: "India, UAE, Oman",
+      text: "Site for independent marine surveyors, with a draught survey illustration that shows the work at a glance.",
+      url: "https://tenglobe.in/",
+      image: "tenglobe",
+      accent: "#ec2f4b"
+    },
+    {
+      name: "Sitelawncher",
+      field: "Lawn care",
+      place: "Web and SEO",
+      text: "Lead-focused website for a company that builds sites, local SEO and CRM integration for lawn care businesses.",
+      url: "https://sitelawncher.com/",
+      image: "sitelawncher",
+      accent: "#7fae1e"
+    },
+    {
+      name: "Freewebing",
+      field: "Web services",
+      place: "Small business",
+      text: "Site for a web service that sets small businesses up online for a simple monthly fee.",
+      url: "https://freewebing.com/",
+      image: "freewebing",
+      accent: "#1f6bff"
+    }
+  ];
+
+  const approach = [
+    {
+      title: "A plan made for you.",
+      text: "We look at your market, your competitors and how your customers decide, then plan the site or campaign around that.",
+      points: ["Market and competitor audit", "Custom UX and UI design", "Pages planned to convert"]
+    },
+    {
+      title: "Built in the open.",
+      text: "You talk directly to the developers and see progress every week. Everything we make belongs to you.",
+      points: ["Direct senior developer channel", "Weekly milestones and live staging", "100% code and asset ownership"]
+    },
+    {
+      title: "Results you can see.",
+      text: "Fast pages, solid technical SEO and tracking that shows where your leads come from.",
+      points: ["95+ Google PageSpeed performance", "Lead capture funnels", "End-to-end analytics and tracking"]
+    }
+  ];
+
   const teamMembers = [
     {
       name: "Shahnwaz Khan",
@@ -3951,865 +4026,150 @@ export default function PalmLightMediaLanding() {
      PALMLIGHT MEDIA — PORTFOLIO
 ========================================================= */}
 
-<section className="plm-work" id="portfolio">
+<section className="plm-dark plm-work" id="portfolio">
 
+    <div className="plm-dark-grid"></div>
+    <div className="plm-dark-orb plm-dark-orb-1"></div>
+    <div className="plm-dark-orb plm-dark-orb-2"></div>
 
-    {/* BACKGROUND */}
+    <div className="plm-dark-container">
 
-    <div className="plm-work-grid"></div>
-
-    <div className="plm-orb plm-orb-1"></div>
-    <div className="plm-orb plm-orb-2"></div>
-    <div className="plm-orb plm-orb-3"></div>
-
-
-    <div className="plm-work-container">
-
-
-        {/* =================================================
-             HEADER
-        ================================================== */}
-
-        <header className="plm-work-header">
-
+        <header className="plm-head">
             <div>
-
-                <div className="plm-work-eyebrow">
-
+                <div className="plm-head-eyebrow">
                     <span></span>
-
                     SELECTED WORK
-
                 </div>
 
-
-                <h2 className="plm-work-title">
-
-                    WE MAKE
-                    <span>BRANDS MOVE.</span>
-
+                <h2 className="plm-head-title">
+                    WE MAKE <span>BRANDS MOVE.</span>
                 </h2>
-
             </div>
 
-
-            <p className="plm-work-description">
-
-                From websites and branding to social media
-                campaigns and digital experiences, here's a look
-                at some of the projects we've helped bring to life.
-
+            <p className="plm-head-text">
+                Six websites, all live right now. Open any of them and have a look around.
             </p>
-
         </header>
 
-
-
-        {/* =================================================
-             PROJECT GRID
-        ================================================== */}
-
-        <div className="plm-project-grid">
-
-
-            {/* =================================================
-                 01 — SITELAWNCHER
-            ================================================== */}
-
-            <article className="plm-project">
-
-                <div className="plm-project-visual">
-
-                    <img
-                        src="/work5.jpeg"
-                        alt="Sitelawncher Lawn Care Web Design and Lead Generation"
-                        className="plm-project-img"
-                        loading="lazy"
-                    />
-
-                    <div className="plm-project-img-overlay"></div>
-
-                </div>
-
-
-                <div className="plm-project-overlay">
-
-                    <span className="plm-project-number">
-                        01 / 06
-                    </span>
-
-
-                    <a className="plm-project-arrow" href="https://sitelawncher.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sitelawncher">
-                        ↗
-                    </a>
-
-
-                    {/* SERVICES */}
-
-                    <div className="plm-project-services">
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <path d="M3 9h18"></path>
-                                <path d="M7 6.5h.01"></path>
-                                <path d="M10 6.5h.01"></path>
-                            </svg>
-                            Website
+        <div className="plm-cases">
+            {projects.map((project, idx) => (
+                <article
+                    className="plm-case"
+                    key={project.name}
+                    style={{ "--accent": project.accent, "--i": idx }}
+                >
+                    <div className="plm-case-info">
+                        <span className="plm-case-number" aria-hidden="true">
+                            {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
                         </span>
 
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"></path>
-                            </svg>
-                            Branding
-                        </span>
+                        <div className="plm-case-body">
+                            <p className="plm-case-meta">
+                                <span>{project.field}</span>
+                                <span>{project.place}</span>
+                            </p>
+                            <h3>{project.name}</h3>
+                            <p className="plm-case-text">{project.text}</p>
+                        </div>
 
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <path d="M4 17l6-6 4 4 3-3 4 3"></path>
-                                <circle cx="8" cy="9" r="1.5"></circle>
-                            </svg>
-                            SEO Setup
-                        </span>
-
+                        <a className="plm-case-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.name} website`}>
+                            {project.url.replace("https://", "").replace("/", "")}
+                            <span aria-hidden="true">↗</span>
+                        </a>
                     </div>
 
-
-                    <h3 className="plm-project-title">
-                        Sitelawncher
-                    </h3>
-
-
-                    <p className="plm-project-description">
-                        High-converting lawn care web platform with CRM automation, local SEO setup, and lead funnels.
-                    </p>
-
-
-                    <a className="plm-project-button" href="https://sitelawncher.com/" target="_blank" rel="noopener noreferrer">
-                        Visit Website
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-
-            {/* =================================================
-                 02 — ADDISON CHIROPRACTIC
-            ================================================== */}
-
-            <article className="plm-project">
-
-                <div className="plm-project-visual">
-
-                    <img
-                        src="/work2.jpeg"
-                        alt="Addison Chiropractic Healthcare Social Media"
-                        className="plm-project-img"
-                        loading="lazy"
-                    />
-
-                    <div className="plm-project-img-overlay"></div>
-
-                </div>
-
-
-                <div className="plm-project-overlay">
-
-                    <span className="plm-project-number">
-                        02 / 06
-                    </span>
-
-
-                    <a className="plm-project-arrow" href="https://www.instagram.com/addisonchiroandsportsclinic/" target="_blank" rel="noopener noreferrer" aria-label="Visit Addison Instagram">
-                        ↗
-                    </a>
-
-
-                    <div className="plm-project-services">
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <circle cx="17" cy="7" r="1"></circle>
-                            </svg>
-                            Social Media
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <circle cx="8" cy="9" r="1.5"></circle>
-                                <path d="M4 17l5-5 4 4 2-2 5 4"></path>
-                            </svg>
-                            Healthcare Content
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 12h16"></path>
-                                <path d="M12 4l8 8-8 8"></path>
-                            </svg>
-                            Strategy
-                        </span>
-
+                    <div className="plm-case-stage">
+                        <div className="plm-case-browser">
+                            <div className="plm-case-bar" aria-hidden="true">
+                                <i></i><i></i><i></i>
+                            </div>
+                            <img
+                                src={`/work/${project.image}.webp`}
+                                alt={`${project.name} website on desktop`}
+                                width="1440"
+                                height="900"
+                                loading="lazy"
+                            />
+                        </div>
+                        <div className="plm-case-phone">
+                            <img
+                                src={`/work/${project.image}-mobile.webp`}
+                                alt={`${project.name} website on a phone`}
+                                width="480"
+                                height="1038"
+                                loading="lazy"
+                            />
+                        </div>
                     </div>
-
-
-                    <h3 className="plm-project-title">
-                        Addison Chiropractic
-                    </h3>
-
-
-                    <p className="plm-project-description">
-                        Sports & rehab clinic social media management, patient education graphics, and brand positioning.
-                    </p>
-
-
-                    <a className="plm-project-button" href="https://www.instagram.com/addisonchiroandsportsclinic/" target="_blank" rel="noopener noreferrer">
-                        View Instagram
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-
-            {/* =================================================
-                 03 — ALLURE BEAUTY STUDIO
-            ================================================== */}
-
-            <article className="plm-project">
-
-                <div className="plm-project-visual">
-
-                    <img
-                        src="/work3.jpeg"
-                        alt="Allure Beauty Studio Social Media and Brand Direction"
-                        className="plm-project-img"
-                        loading="lazy"
-                    />
-
-                    <div className="plm-project-img-overlay"></div>
-
-                </div>
-
-
-                <div className="plm-project-overlay">
-
-                    <span className="plm-project-number">
-                        03 / 06
-                    </span>
-
-
-                    <a className="plm-project-arrow" href="https://www.instagram.com/allurebeautystudiomuscat/" target="_blank" rel="noopener noreferrer" aria-label="Visit Allure Instagram">
-                        ↗
-                    </a>
-
-
-                    <div className="plm-project-services">
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <circle cx="17" cy="7" r="1"></circle>
-                            </svg>
-                            Social Media
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <circle cx="8" cy="9" r="1.5"></circle>
-                                <path d="M4 17l5-5 4 4 2-2 5 4"></path>
-                            </svg>
-                            Visual Content
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3v18"></path>
-                                <path d="M3 12h18"></path>
-                                <path d="M5 5l14 14"></path>
-                                <path d="M19 5L5 19"></path>
-                            </svg>
-                            Campaigns
-                        </span>
-
-                    </div>
-
-
-                    <h3 className="plm-project-title">
-                        Allure Beauty Studio
-                    </h3>
-
-
-                    <p className="plm-project-description">
-                        Luxury beauty salon branding, high-aesthetic social media curation, and premium visual campaigns.
-                    </p>
-
-
-                    <a className="plm-project-button" href="https://www.instagram.com/allurebeautystudiomuscat/" target="_blank" rel="noopener noreferrer">
-                        View Instagram
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-
-            {/* =================================================
-                 04 — FREEWEBING
-            ================================================== */}
-
-            <article className="plm-project">
-
-                <div className="plm-project-visual">
-
-                    <img
-                        src="/work4.jpeg"
-                        alt="Freewebing Modern Web Agency Platform"
-                        className="plm-project-img"
-                        loading="lazy"
-                    />
-
-                    <div className="plm-project-img-overlay"></div>
-
-                </div>
-
-
-                <div className="plm-project-overlay">
-
-                    <span className="plm-project-number">
-                        04 / 06
-                    </span>
-
-
-                    <a className="plm-project-arrow" href="https://freewebing.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Freewebing">
-                        ↗
-                    </a>
-
-
-                    <div className="plm-project-services">
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <path d="M3 9h18"></path>
-                            </svg>
-                            Website
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"></path>
-                            </svg>
-                            Branding
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
-                                <circle cx="12" cy="12" r="3"></circle>
-                                <circle cx="17" cy="7" r="1"></circle>
-                            </svg>
-                            Digital Growth
-                        </span>
-
-                    </div>
-
-
-                    <h3 className="plm-project-title">
-                        Freewebing
-                    </h3>
-
-
-                    <p className="plm-project-description">
-                        Agency digital architecture, frictionless web design, and conversion-focused customer acquisition.
-                    </p>
-
-
-                    <a className="plm-project-button" href="https://freewebing.com/" target="_blank" rel="noopener noreferrer">
-                        Visit Website
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-
-            {/* =================================================
-                 05 — DOPEMAN MARKETING
-            ================================================== */}
-
-            <article className="plm-project">
-
-                <div className="plm-project-visual">
-
-                    <img
-                        src="/work6.jpeg"
-                        alt="Dopeman Marketing High Impact Brand and Landing Page"
-                        className="plm-project-img"
-                        loading="lazy"
-                    />
-
-                    <div className="plm-project-img-overlay"></div>
-
-                </div>
-
-
-                <div className="plm-project-overlay">
-
-                    <span className="plm-project-number">
-                        05 / 06
-                    </span>
-
-
-                    <a className="plm-project-arrow" href="https://dopemanmarketing.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Dopeman Marketing">
-                        ↗
-                    </a>
-
-
-                    <div className="plm-project-services">
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                                <path d="M3 9h18"></path>
-                            </svg>
-                            Website
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"></path>
-                            </svg>
-                            Branding
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                            Social Media
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 12h16"></path>
-                                <path d="M12 4l8 8-8 8"></path>
-                            </svg>
-                            Paid Ads
-                        </span>
-
-                    </div>
-
-
-                    <h3 className="plm-project-title">
-                        Dopeman Marketing
-                    </h3>
-
-
-                    <p className="plm-project-description">
-                        Bold, edgy marketing agency digital presence, custom high-contrast landing page, and brand identity.
-                    </p>
-
-
-                    <a className="plm-project-button" href="https://dopemanmarketing.com/" target="_blank" rel="noopener noreferrer">
-                        Visit Website
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-
-            {/* =================================================
-                 06 — KLUB808
-            ================================================== */}
-
-            <article className="plm-project">
-
-                <div className="plm-project-visual">
-
-                    <img
-                        src="/work1.jpeg"
-                        alt="Klub808 Nightclub Events Flyers and Social Media"
-                        className="plm-project-img"
-                        loading="lazy"
-                    />
-
-                    <div className="plm-project-img-overlay"></div>
-
-                </div>
-
-
-                <div className="plm-project-overlay">
-
-                    <span className="plm-project-number">
-                        06 / 06
-                    </span>
-
-
-                    <a className="plm-project-arrow" href="https://www.instagram.com/klub808muscat/" target="_blank" rel="noopener noreferrer" aria-label="Visit Klub808 Instagram">
-                        ↗
-                    </a>
-
-
-                    <div className="plm-project-services">
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                            Social Media
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
-                                <path d="M10 9l5 3-5 3V9z"></path>
-                            </svg>
-                            Flyer Design
-                        </span>
-
-                        <span className="plm-service">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 12h16"></path>
-                                <path d="M12 4l8 8-8 8"></path>
-                            </svg>
-                            Promotions
-                        </span>
-
-                    </div>
-
-
-                    <h3 className="plm-project-title">
-                        Klub808
-                    </h3>
-
-
-                    <p className="plm-project-description">
-                        Nightlife entertainment branding, event promo campaigns, DJ flyers, and viral social media marketing.
-                    </p>
-
-
-                    <a className="plm-project-button" href="https://www.instagram.com/klub808muscat/" target="_blank" rel="noopener noreferrer">
-                        View Instagram
-                        <span>↗</span>
-                    </a>
-
-                </div>
-
-            </article>
-
-
+                </article>
+            ))}
         </div>
 
-
-
-        {/* =================================================
-             BOTTOM CTA
-        ================================================== */}
-
-        <div className="plm-work-bottom">
-
-            <a href="#contact" className="plm-work-more">
-
-                HAVE A PROJECT IN MIND?
-
-                <span>
-                    LET'S TALK ↗
-                </span>
-
-            </a>
-
-        </div>
-
+        <a href="#contact" className="plm-work-more">
+            HAVE A PROJECT IN MIND?
+            <span>LET'S TALK ↗</span>
+        </a>
 
     </div>
 
 </section>
 
 
-<section className="plm-pricing" id="pricing">
+<section className="plm-dark plm-pricing" id="pricing">
 
+    <div className="plm-dark-grid"></div>
+    <div className="plm-dark-orb plm-dark-orb-2"></div>
 
-    {/* BACKGROUND */}
+    <div className="plm-dark-container">
 
-    <div className="plm-pricing-grid"></div>
+        <header className="plm-head">
+            <div>
+                <div className="plm-head-eyebrow">
+                    <span></span>
+                    TAILORED SOLUTIONS
+                </div>
 
-    <div className="plm-pricing-glow"></div>
+                <h2 className="plm-head-title">
+                    BUILT AROUND <span>YOUR VISION.</span>
+                </h2>
+            </div>
 
-    <div className="plm-pricing-glow2"></div>
+            <p className="plm-head-text">
+                No cookie-cutter packages. Every business is different, so the strategy, design and code are made for yours.
+            </p>
+        </header>
 
-    <div className="plm-pricing-glow3"></div>
+        <div className="plm-approach">
+            {approach.map((item, idx) => (
+                <article className="plm-approach-row" key={item.title}>
+                    <span className="plm-approach-number" aria-hidden="true">
+                        {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                    <ul>
+                        {item.points.map((point) => (
+                            <li key={point}>{point}</li>
+                        ))}
+                    </ul>
+                </article>
+            ))}
+        </div>
 
+        <div className="plm-approach-cta">
+            <a href="https://wa.me/96875186675?text=Hello%20Palmlight%20Media%2C%20I%27d%20like%20to%20discuss%20a%20custom%20project%20estimate." target="_blank" rel="noopener noreferrer" className="plm-pricing-button">
+                Get A Free Custom Proposal
+                <span aria-hidden="true">→</span>
+            </a>
 
-    {/* FLOATING ORBS */}
-
-    <div className="plm-price-orb o1"></div>
-
-    <div className="plm-price-orb o2"></div>
-
-    <div className="plm-price-orb o3"></div>
-
-
-    {/* PARTICLES */}
-
-    <div className="plm-price-particles">
-
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+            <ul>
+                <li>Strict non-disclosure (NDA)</li>
+                <li>Scope and estimate within 24 hours</li>
+                <li>Direct senior engineer and founder access</li>
+            </ul>
+        </div>
 
     </div>
-
-
-    {/* DECORATIVE CORNERS */}
-
-    <div className="plm-price-corner c1"></div>
-
-    <div className="plm-price-corner c2"></div>
-
-
-    {/* =====================================================
-         CONTENT
-    ====================================================== */}
-
-    <div className="plm-pricing-container">
-
-
-        {/* BADGE */}
-
-        <div className="plm-pricing-badge">
-
-            TAILORED SOLUTIONS
-
-        </div>
-
-
-        {/* HEADLINE */}
-
-        <h2 className="plm-custom-title">
-
-            No Cookie-Cutter Packages. <br />
-            <span>100% Built Around Your Vision.</span>
-
-        </h2>
-
-
-        <p className="plm-custom-subtitle">
-
-            Every business is unique. We engineer custom digital strategies, high-performance design, and scalable code tailored to your exact market and growth targets.
-
-        </p>
-
-
-        {/* 3 VALUE PILLARS */}
-
-        <div className="plm-custom-features">
-
-            {/* PILLAR 01 */}
-            <div className="plm-custom-feature-card">
-
-                <div className="plm-custom-card-top">
-                    <span className="plm-custom-card-tag">01 / STRATEGY</span>
-                    <div className="plm-custom-feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                            <polyline points="2 17 12 22 22 17" />
-                            <polyline points="2 12 12 17 22 12" />
-                        </svg>
-                    </div>
-                </div>
-
-                <h4>Bespoke Strategic Blueprint</h4>
-
-                <p>
-                    Zero generic templates. We research your specific competitive landscape, consumer psychographics, and conversion funnels to architect a bespoke digital roadmap.
-                </p>
-
-                <ul className="plm-custom-card-list">
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Market & Competitive Whitespace Audit</span>
-                    </li>
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Custom High-Fidelity UX/UI Flows</span>
-                    </li>
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Conversion-Engineered Architecture</span>
-                    </li>
-                </ul>
-
-            </div>
-
-
-            {/* PILLAR 02 */}
-            <div className="plm-custom-feature-card">
-
-                <div className="plm-custom-card-top">
-                    <span className="plm-custom-card-tag">02 / VELOCITY</span>
-                    <div className="plm-custom-feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                        </svg>
-                    </div>
-                </div>
-
-                <h4>Agile High-Velocity Execution</h4>
-
-                <p>
-                    Direct, frictionless developer communication with weekly production milestones, rapid sprint deliverables, and 100% full intellectual property and code ownership.
-                </p>
-
-                <ul className="plm-custom-card-list">
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Direct Senior Developer Channel</span>
-                    </li>
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Weekly Milestones & Live Staging</span>
-                    </li>
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>100% Full Code & Asset Ownership</span>
-                    </li>
-                </ul>
-
-            </div>
-
-
-            {/* PILLAR 03 */}
-            <div className="plm-custom-feature-card">
-
-                <div className="plm-custom-card-top">
-                    <span className="plm-custom-card-tag">03 / PERFORMANCE</span>
-                    <div className="plm-custom-feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                            <polyline points="16 7 22 7 22 13" />
-                        </svg>
-                    </div>
-                </div>
-
-                <h4>Measurable Growth & High ROI</h4>
-
-                <p>
-                    Engineered to turn cold traffic into committed, paying clients. Blazing sub-second load times, deep technical SEO, and conversion tracking that proves ROI.
-                </p>
-
-                <ul className="plm-custom-card-list">
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>95+ Google PageSpeed Performance</span>
-                    </li>
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>High-Converting Lead Capture Funnels</span>
-                    </li>
-                    <li>
-                        <svg className="plm-check-icon" viewBox="0 0 20 20" fill="currentColor">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>End-to-End Analytics & Tracking</span>
-                    </li>
-                </ul>
-
-            </div>
-
-        </div>
-
-
-        {/* PURPLE ACCENT LINE */}
-
-        <div className="plm-price-line"></div>
-
-
-        {/* CTA */}
-
-        <a href="https://wa.me/96875186675?text=Hello%20Palmlight%20Media%2C%20I%27d%20like%20to%20discuss%20a%20custom%20project%20estimate." target="_blank" rel="noopener noreferrer" className="plm-pricing-button">
-
-            Get A Free Custom Proposal
-
-            <span className="plm-pricing-button-arrow">
-                →
-            </span>
-
-        </a>
-
-
-        {/* TRUST GUARANTEES */}
-
-        <div className="plm-pricing-guarantees">
-
-            <div className="plm-guarantee-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-                <span>Strict Non-Disclosure (NDA)</span>
-            </div>
-
-            <div className="plm-guarantee-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                </svg>
-                <span>24-Hour Scope & Estimate Turnaround</span>
-            </div>
-
-            <div className="plm-guarantee-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                </svg>
-                <span>Direct Senior Engineer & Founder Access</span>
-            </div>
-
-        </div>
-
-
-    </div>
-
 
 </section>
 
@@ -4817,29 +4177,29 @@ export default function PalmLightMediaLanding() {
         {/* =========================================================
              MEET OUR TEAM SECTION
         ========================================================= */}
-        <section className="plm-team" id="team">
+        <section className="plm-dark plm-team" id="team">
 
             {/* BACKGROUND */}
-            <div className="plm-team-grid-bg"></div>
-            <div className="plm-team-orb plm-team-orb-1"></div>
-            <div className="plm-team-orb plm-team-orb-2"></div>
+            <div className="plm-dark-grid"></div>
+            <div className="plm-dark-orb plm-dark-orb-1"></div>
+            <div className="plm-dark-orb plm-dark-orb-2"></div>
 
-            <div className="plm-team-container">
+            <div className="plm-dark-container">
 
                 {/* HEADER */}
-                <header className="plm-team-header">
+                <header className="plm-head">
                     <div>
-                        <div className="plm-team-eyebrow">
+                        <div className="plm-head-eyebrow">
                             <span></span>
                             OUR TEAM
                         </div>
 
-                        <h2 className="plm-team-title">
+                        <h2 className="plm-head-title">
                             MEET THE <span>MINDS.</span>
                         </h2>
                     </div>
 
-                    <p className="plm-team-description">
+                    <p className="plm-head-text">
                         The growth strategists, full-stack developers, mobile engineers and e-commerce experts behind Palmlight Media.
                     </p>
                 </header>

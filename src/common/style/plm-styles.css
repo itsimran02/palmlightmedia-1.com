@@ -11841,6 +11841,7 @@ html{
 
 :root{
     --plm-bg:#171922;
+    --plm-dark:#18181d;
     --plm-bg2:#1d2030;
     --plm-card:#222532;
     --plm-purple:#8b3dff;
@@ -11873,2861 +11874,564 @@ body{
 
 
 /* =========================================================
-   SECTION
+   SHARED DARK SECTION
+   Shell and header for portfolio, pricing and team.
 ========================================================= */
 
-.plm-work{
-    position:relative;
-    width:100%;
-    padding:135px 0 140px;
-    overflow:hidden;
-
-    background:
-        linear-gradient(
-            180deg,
-            #171922 0%,
-            #1b1e2b 50%,
-            #171922 100%
-        );
+.plm-dark,
+.plm-dark * {
+    box-sizing: border-box;
 }
 
+.plm-dark {
+    position: relative;
+    width: 100%;
+    padding: 135px 0 140px;
+    overflow: hidden;
+    overflow: clip;
+    background: linear-gradient(180deg, #171922 0%, #1b1e2b 50%, #171922 100%);
+    color: #fff;
+    font-family: Inter, Poppins, Arial, sans-serif;
+}
 
-/* =========================================================
-   BACKGROUND GRID
-========================================================= */
-
-.plm-work-grid{
-    position:absolute;
-    inset:-100px;
-
-    pointer-events:none;
-
+.plm-dark-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     background-image:
-        linear-gradient(
-            rgba(168,85,247,.045) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(168,85,247,.045) 1px,
-            transparent 1px
-        );
-
-    background-size:
-        70px 70px;
-
-    animation:
-        plmGridMove 25s linear infinite;
-
-    opacity:.7;
-
-    -webkit-mask-image:
-        radial-gradient(
-            ellipse 75% 70% at 50% 45%,
-            #000 20%,
-            transparent 85%
-        );
-
-    mask-image:
-        radial-gradient(
-            ellipse 75% 70% at 50% 45%,
-            #000 20%,
-            transparent 85%
-        );
+        linear-gradient(rgba(168, 85, 247, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, .045) 1px, transparent 1px);
+    background-size: 70px 70px;
+    opacity: .7;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 85%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 85%);
 }
 
-@keyframes plmGridMove{
-
-    0%{
-        transform:translate3d(0,0,0);
-    }
-
-    100%{
-        transform:translate3d(70px,70px,0);
-    }
-
+.plm-dark-orb {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(139, 61, 255, .14) 0%, transparent 70%);
 }
 
-
-/* =========================================================
-   BACKGROUND ORBS
-========================================================= */
-
-.plm-orb{
-    position:absolute;
-
-    border-radius:50%;
-
-    pointer-events:none;
-
-    filter:blur(100px);
-
-    animation:
-        plmOrbFloat
-        12s
-        ease-in-out
-        infinite alternate;
+.plm-dark-orb-1 {
+    top: -100px;
+    left: -400px;
 }
 
-.plm-orb-1{
-    width:500px;
-    height:500px;
-
-    left:-250px;
-    top:5%;
-
-    background:#7428e8;
-    opacity:.11;
+.plm-dark-orb-2 {
+    right: -400px;
+    bottom: -100px;
 }
 
-.plm-orb-2{
-    width:450px;
-    height:450px;
-
-    right:-220px;
-    top:30%;
-
-    background:#a855f7;
-    opacity:.09;
-
-    animation-delay:2s;
+.plm-dark-container {
+    position: relative;
+    z-index: 5;
+    width: min(1280px, calc(100% - 80px));
+    margin: 0 auto;
 }
 
-.plm-orb-3{
-    width:300px;
-    height:300px;
-
-    left:40%;
-    bottom:-180px;
-
-    background:#5421b5;
-    opacity:.08;
-
-    animation-delay:4s;
+.plm-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 75px;
 }
 
-@keyframes plmOrbFloat{
+.plm-head-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 9px 15px;
+    border: 1px solid rgba(168, 85, 247, .25);
+    border-radius: 999px;
+    background: rgba(168, 85, 247, .06);
+    color: #b990ff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
-    from{
-        transform:
-            translate3d(0,0,0)
-            scale(1);
-    }
+.plm-head-eyebrow span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, .9);
+}
 
-    to{
-        transform:
-            translate3d(55px,35px,0)
-            scale(1.13);
-    }
+.plm-head-title {
+    margin: 0;
+    font-size: clamp(52px, 7vw, 98px);
+    line-height: .9;
+    letter-spacing: -.05em;
+    font-weight: 900;
+}
 
+.plm-head-title span {
+    display: block;
+    color: #a855f7;
+    text-shadow: 0 0 55px rgba(168, 85, 247, .2);
+}
+
+.plm-head-text {
+    max-width: 380px;
+    margin: 0 0 7px auto;
+    color: #a4a8b8;
+    font-size: 15px;
+    line-height: 1.8;
 }
 
 
 /* =========================================================
-   CONTAINER
+   PORTFOLIO
+   Panels stack over each other on scroll (wide, tall screens).
 ========================================================= */
 
-.plm-work-container{
+.plm-case {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    min-height: 580px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 24px;
+    background: #1d2030;
+    box-shadow: 0 -18px 40px -18px rgba(0, 0, 0, .55);
+}
 
-    position:relative;
+.plm-case-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px 20px 40px 42px;
+}
 
-    z-index:5;
+.plm-case-number {
+    color: #a855f7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-    width:
-        min(1280px, calc(100% - 80px));
+.plm-case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0 0 18px;
+    color: #a4a8b8;
+    font-size: 13px;
+}
 
-    margin:0 auto;
+.plm-case-meta span:first-child {
+    color: #fff;
+    font-weight: 600;
+}
 
+.plm-case h3 {
+    margin: 0 0 20px;
+    font-size: clamp(34px, 3.4vw, 48px);
+    line-height: .95;
+    letter-spacing: -.045em;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.plm-case-text {
+    max-width: 360px;
+    margin: 0;
+    color: #b4b7c5;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.plm-case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 14px 13px 22px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s ease, border-color .25s ease;
+}
+
+.plm-case-link span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #8b3dff;
+    font-size: 13px;
+}
+
+/* Each project is lit in its own brand colour */
+.plm-case-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 48px 0 48px 40px;
+    background: radial-gradient(ellipse 62% 85% at 64% 50%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 100%);
+}
+
+.plm-case-browser {
+    width: 100%;
+    margin-right: -60px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 14px;
+    background: #111217;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
+    transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.plm-case-bar {
+    display: flex;
+    gap: 6px;
+    padding: 11px 14px;
+}
+
+.plm-case-bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+}
+
+.plm-case-browser img,
+.plm-case-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.plm-case-phone {
+    position: absolute;
+    right: 34px;
+    bottom: 30px;
+    width: 21%;
+    overflow: hidden;
+    border: 5px solid #0c0d11;
+    border-radius: 24px;
+    background: #0c0d11;
+    box-shadow: 0 24px 50px -10px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .16);
+    transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+
+.plm-case-phone img {
+    border-radius: 18px;
+}
+
+.plm-work-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 30px;
+    margin-top: 70px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: clamp(20px, 2.4vw, 32px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    text-decoration: none;
+}
+
+.plm-work-more span {
+    color: #a855f7;
+}
+
+@media (hover: hover) {
+    .plm-case-link:hover {
+        border-color: #8b3dff;
+        background: rgba(139, 61, 255, .16);
+    }
+
+    .plm-case:hover .plm-case-browser {
+        transform: translateX(-10px);
+    }
+
+    .plm-case:hover .plm-case-phone {
+        transform: translateY(-10px);
+    }
+}
+
+@media (min-width: 1001px) and (min-height: 760px) {
+    .plm-case {
+        position: sticky;
+        top: calc(108px + var(--i) * 10px);
+    }
 }
 
 
 /* =========================================================
-   HEADER
+   PRICING / TAILORED SOLUTIONS
 ========================================================= */
 
-.plm-work-header{
+.plm-pricing {
+    background: #1c2030;
+}
 
-    display:grid;
+.plm-approach-row {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .95fr);
+    gap: 40px;
+    align-items: start;
+    padding: 44px 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
 
-    grid-template-columns:
-        1fr
-        .75fr;
+.plm-approach-number {
+    padding-top: 7px;
+    color: #a855f7;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-    gap:70px;
+.plm-approach-row h3 {
+    max-width: 360px;
+    margin: 0;
+    font-size: clamp(28px, 2.9vw, 40px);
+    line-height: 1;
+    letter-spacing: -.04em;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
 
-    align-items:end;
+.plm-approach-row p {
+    margin: 0;
+    color: #b4b7c5;
+    font-size: 15px;
+    line-height: 1.75;
+}
 
-    margin-bottom:75px;
+.plm-approach ul,
+.plm-approach-cta ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
+.plm-approach li {
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    color: #e9e9ef;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.plm-approach li:first-child {
+    padding-top: 2px;
+}
+
+.plm-approach li:last-child {
+    border-bottom: 0;
+}
+
+.plm-approach-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px 50px;
+    padding-top: 44px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.plm-approach-cta ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    color: #a4a8b8;
+    font-size: 13px;
+}
+
+.plm-pricing-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 30px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8b3dff, #7519e9);
+    box-shadow: 0 12px 35px rgba(139, 61, 255, .22);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .25s cubic-bezier(.16, 1, .3, 1), box-shadow .25s ease;
+}
+
+.plm-pricing-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(139, 61, 255, .35);
 }
 
 
 /* =========================================================
-   EYEBROW
+   SHARED DARK SECTION, PORTFOLIO, PRICING: RESPONSIVE
 ========================================================= */
 
-.plm-work-eyebrow{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:10px;
-
-    margin-bottom:25px;
-
-    padding:9px 15px;
-
-    border:
-        1px solid
-        rgba(168,85,247,.25);
-
-    border-radius:999px;
-
-    background:
-        rgba(168,85,247,.06);
-
-    color:#b990ff;
-
-    font-size:9px;
-
-    font-weight:800;
-
-    letter-spacing:2px;
-
-    text-transform:uppercase;
-
-}
-
-.plm-work-eyebrow span{
-
-    width:6px;
-    height:6px;
-
-    border-radius:50%;
-
-    background:#a855f7;
-
-    box-shadow:
-        0 0 15px
-        rgba(168,85,247,.9);
-
-    animation:
-        plmPulse
-        2s
-        ease-in-out
-        infinite;
-
-}
-
-@keyframes plmPulse{
-
-    0%,100%{
-        box-shadow:
-            0 0 6px
-            rgba(168,85,247,.6);
-    }
-
-    50%{
-        box-shadow:
-            0 0 24px
-            rgba(168,85,247,1);
-    }
-
-}
-
-
-/* =========================================================
-   HEADING
-========================================================= */
-
-.plm-work-title{
-
-    margin:0;
-
-    font-size:
-        clamp(58px,8vw,108px);
-
-    line-height:.83;
-
-    letter-spacing:-6px;
-
-    font-weight:900;
-
-}
-
-.plm-work-title span{
-
-    display:block;
-
-    color:#a855f7;
-
-    text-shadow:
-        0 0 55px
-        rgba(168,85,247,.2);
-
-}
-
-
-/* =========================================================
-   DESCRIPTION
-========================================================= */
-
-.plm-work-description{
-
-    max-width:500px;
-
-    margin:
-        0 0 7px auto;
-
-    color:var(--plm-muted);
-
-    font-size:14px;
-
-    line-height:1.9;
-
-}
-
-
-/* =========================================================
-   PROJECT GRID
-========================================================= */
-
-.plm-project-grid{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(12,1fr);
-
-    gap:20px;
-
-}
-
-
-/* =========================================================
-   PROJECT CARD
-========================================================= */
-
-.plm-project{
-
-    position:relative;
-
-    min-height:465px;
-
-    overflow:hidden;
-
-    border:
-        1px solid
-        var(--plm-border);
-
-    border-radius:24px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.055),
-            rgba(255,255,255,.018)
-        );
-
-    backdrop-filter:
-        blur(15px);
-
-    -webkit-backdrop-filter:
-        blur(15px);
-
-    transform-style:preserve-3d;
-
-    transition:
-        transform .55s
-        cubic-bezier(.16,1,.3,1),
-
-        border-color .4s ease,
-
-        box-shadow .4s ease;
-
-}
-
-
-/* =========================================================
-   GRID SIZING
-========================================================= */
-
-.plm-project:nth-child(1){
-    grid-column:span 7;
-}
-
-.plm-project:nth-child(2){
-    grid-column:span 5;
-}
-
-.plm-project:nth-child(3){
-    grid-column:span 5;
-}
-
-.plm-project:nth-child(4){
-    grid-column:span 7;
-}
-
-.plm-project:nth-child(5){
-    grid-column:span 7;
-}
-
-.plm-project:nth-child(6){
-    grid-column:span 5;
-}
-
-
-/* =========================================================
-   CARD HOVER
-========================================================= */
-
-.plm-project:hover{
-
-    border-color:
-        rgba(168,85,247,.45);
-
-    box-shadow:
-        0 30px 90px
-        rgba(0,0,0,.6),
-        0 0 50px
-        rgba(168,85,247,.15);
-
-}
-
-
-/* =========================================================
-   CARD LIGHT
-========================================================= */
-
-.plm-project::before{
-
-    content:"";
-
-    position:absolute;
-
-    width:350px;
-    height:350px;
-
-    right:-180px;
-    top:-180px;
-
-    border-radius:50%;
-
-    background:#a855f7;
-
-    filter:blur(100px);
-
-    opacity:.07;
-
-    transition:
-        opacity .5s ease,
-        transform .6s ease;
-
-    pointer-events:none;
-    z-index:3;
-
-}
-
-.plm-project:hover::before{
-
-    opacity:.22;
-
-    transform:scale(1.25);
-
-}
-
-
-/* =========================================================
-   PROJECT VISUAL & IMAGES
-========================================================= */
-
-.plm-project-visual{
-
-    position:absolute;
-
-    inset:0;
-
-    overflow:hidden;
-
-    background:
-        radial-gradient(
-            circle at 70% 25%,
-            rgba(168,85,247,.24),
-            transparent 30%
-        ),
-        linear-gradient(
-            145deg,
-            #1e182e,
-            #0e0f17 75%
-        );
-
-}
-
-.plm-project-img{
-
-    position:absolute;
-
-    inset:0;
-
-    width:100%;
-
-    height:100%;
-
-    object-fit:cover;
-
-    object-position:top center;
-
-    transform:scale(1.001);
-
-    transition:
-        transform .75s
-        cubic-bezier(.16,1,.3,1),
-        filter .6s ease;
-
-    will-change:transform;
-
-}
-
-.plm-project:hover
-.plm-project-img{
-
-    transform:scale(1.07);
-
-    filter:brightness(1.08) contrast(1.04);
-
-}
-
-.plm-project-img-overlay{
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(10,11,18,.15) 0%,
-            rgba(10,11,18,.45) 40%,
-            rgba(10,11,18,.88) 75%,
-            rgba(8,9,14,.98) 100%
-        );
-
-    pointer-events:none;
-
-    transition:
-        opacity .45s ease;
-
-}
-
-.plm-project:hover
-.plm-project-img-overlay{
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(10,11,18,.05) 0%,
-            rgba(10,11,18,.35) 40%,
-            rgba(10,11,18,.82) 75%,
-            rgba(8,9,14,.96) 100%
-        );
-
-}
-
-
-/* =========================================================
-   VISUAL GRID
-========================================================= */
-
-.plm-project-visual::before{
-
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background-image:
-
-        linear-gradient(
-            rgba(255,255,255,.035) 1px,
-            transparent 1px
-        ),
-
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,.035) 1px,
-            transparent 1px
-        );
-
-    background-size:
-        50px 50px;
-
-    opacity:.45;
-
-}
-
-
-/* =========================================================
-   PROJECT NAME
-========================================================= */
-
-.plm-project-word{
-
-    position:absolute;
-
-    z-index:1;
-
-    left:35px;
-
-    bottom:85px;
-
-    color:
-        rgba(255,255,255,.055);
-
-    font-size:
-        clamp(65px,9vw,130px);
-
-    font-weight:900;
-
-    letter-spacing:-7px;
-
-    white-space:nowrap;
-
-    transform:
-        translateZ(20px);
-
-    transition:
-        transform .7s
-        cubic-bezier(.16,1,.3,1),
-
-        color .5s ease;
-
-}
-
-.plm-project:hover
-.plm-project-word{
-
-    color:
-        rgba(168,85,247,.11);
-
-    transform:
-        translate3d(20px,-10px,30px);
-
-}
-
-
-/* =========================================================
-   FLOATING 3D SHAPE
-========================================================= */
-
-.plm-project-shape{
-
-    position:absolute;
-
-    z-index:2;
-
-    width:150px;
-    height:150px;
-
-    right:55px;
-    top:70px;
-
-    border-radius:32px;
-
-    background:
-
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.28),
-            rgba(168,85,247,.16)
-        );
-
-    border:
-        1px solid
-        rgba(255,255,255,.18);
-
-    box-shadow:
-
-        inset 0 1px 1px
-        rgba(255,255,255,.2),
-
-        0 30px 70px
-        rgba(0,0,0,.35),
-
-        0 0 60px
-        rgba(168,85,247,.14);
-
-    transform:
-        rotate(12deg)
-        translateZ(30px);
-
-    backdrop-filter:
-        blur(8px);
-
-    transition:
-        transform .7s
-        cubic-bezier(.16,1,.3,1);
-
-}
-
-.plm-project:nth-child(2)
-.plm-project-shape{
-
-    width:125px;
-    height:125px;
-
-    border-radius:50%;
-
-    right:65px;
-    top:80px;
-
-}
-
-.plm-project:nth-child(3)
-.plm-project-shape{
-
-    width:140px;
-    height:140px;
-
-    border-radius:50%;
-
-}
-
-.plm-project:nth-child(4)
-.plm-project-shape{
-
-    width:170px;
-    height:105px;
-
-    border-radius:20px;
-
-}
-
-.plm-project:nth-child(5)
-.plm-project-shape{
-
-    width:145px;
-    height:145px;
-
-    border-radius:40px;
-
-}
-
-.plm-project:nth-child(6)
-.plm-project-shape{
-
-    width:120px;
-    height:120px;
-
-    border-radius:50%;
-
-}
-
-.plm-project:nth-child(7)
-.plm-project-shape{
-
-    width:160px;
-    height:100px;
-
-    border-radius:20px;
-
-}
-
-.plm-project:nth-child(8)
-.plm-project-shape{
-
-    width:130px;
-    height:130px;
-
-    border-radius:50%;
-
-}
-
-.plm-project:nth-child(9)
-.plm-project-shape{
-
-    width:180px;
-    height:110px;
-
-    border-radius:25px;
-
-}
-
-.plm-project:hover
-.plm-project-shape{
-
-    transform:
-        rotate(0deg)
-        translate3d(-10px,-10px,60px)
-        scale(1.08);
-
-}
-
-
-/* =========================================================
-   SHAPE INNER LIGHT
-========================================================= */
-
-.plm-project-shape::after{
-
-    content:"";
-
-    position:absolute;
-
-    inset:15px;
-
-    border-radius:inherit;
-
-    background:
-
-        radial-gradient(
-            circle at 30% 25%,
-            rgba(255,255,255,.55),
-            transparent 18%
-        ),
-
-        linear-gradient(
-            135deg,
-            rgba(168,85,247,.65),
-            rgba(55,25,100,.25)
-        );
-
-    opacity:.7;
-
-}
-
-
-/* =========================================================
-   CONTENT OVERLAY
-========================================================= */
-
-.plm-project-overlay{
-
-    position:absolute;
-
-    z-index:5;
-
-    inset:0;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:flex-end;
-
-    padding:30px;
-
-    background:
-
-        linear-gradient(
-            180deg,
-            transparent 15%,
-            rgba(15,16,22,.35) 45%,
-            rgba(15,16,22,.98) 100%
-        );
-
-}
-
-
-/* =========================================================
-   PROJECT NUMBER
-========================================================= */
-
-.plm-project-number{
-
-    position:absolute;
-
-    top:28px;
-    left:30px;
-
-    color:
-        rgba(255,255,255,.35);
-
-    font-size:10px;
-
-    font-weight:800;
-
-    letter-spacing:2px;
-
-}
-
-
-/* =========================================================
-   PROJECT ARROW
-========================================================= */
-
-.plm-project-arrow{
-
-    position:absolute;
-
-    top:23px;
-    right:25px;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    width:42px;
-    height:42px;
-
-    border:
-        1px solid
-        rgba(255,255,255,.13);
-
-    border-radius:50%;
-
-    color:#fff;
-
-    font-size:18px;
-
-    text-decoration:none;
-
-    transition:
-        .45s
-        cubic-bezier(.16,1,.3,1);
-
-}
-
-.plm-project:hover
-.plm-project-arrow{
-
-    background:#a855f7;
-
-    border-color:#a855f7;
-
-    transform:rotate(45deg);
-
-    box-shadow:
-        0 0 25px
-        rgba(168,85,247,.35);
-
-}
-
-
-/* =========================================================
-   SERVICE ICONS
-========================================================= */
-
-.plm-project-services{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:7px;
-
-    margin-bottom:14px;
-
-}
-
-
-/* =========================================================
-   SERVICE PILL
-========================================================= */
-
-.plm-service{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:7px;
-
-    padding:
-        7px 10px;
-
-    border:
-        1px solid
-        rgba(168,85,247,.22);
-
-    border-radius:999px;
-
-    background:
-        rgba(168,85,247,.07);
-
-    color:
-        #c9a9ff;
-
-    font-size:7px;
-
-    font-weight:800;
-
-    letter-spacing:1px;
-
-    text-transform:uppercase;
-
-    backdrop-filter:
-        blur(8px);
-
-    transition:
-        .35s
-        cubic-bezier(.16,1,.3,1);
-
-}
-
-
-/* =========================================================
-   SERVICE SVG
-========================================================= */
-
-.plm-service svg{
-
-    width:13px;
-
-    height:13px;
-
-    flex:none;
-
-    stroke:#b86cff;
-
-    stroke-width:1.8;
-
-    fill:none;
-
-    stroke-linecap:round;
-
-    stroke-linejoin:round;
-
-    transition:.35s ease;
-
-}
-
-.plm-project:hover
-.plm-service{
-
-    background:
-        rgba(168,85,247,.13);
-
-    border-color:
-        rgba(168,85,247,.42);
-
-    color:#fff;
-
-}
-
-.plm-project:hover
-.plm-service svg{
-
-    stroke:#d6b5ff;
-
-    transform:scale(1.12);
-
-}
-
-
-/* =========================================================
-   PROJECT TITLE
-========================================================= */
-
-.plm-project-title{
-
-    margin:0;
-
-    color:#fff;
-
-    font-size:
-        clamp(27px,3vw,42px);
-
-    line-height:.95;
-
-    letter-spacing:-2px;
-
-    font-weight:850;
-
-}
-
-
-/* =========================================================
-   DESCRIPTION
-========================================================= */
-
-.plm-project-description{
-
-    max-width:520px;
-
-    margin:
-        12px 0 0;
-
-    color:#9699a6;
-
-    font-size:11px;
-
-    line-height:1.7;
-
-}
-
-
-/* =========================================================
-   BUTTON
-========================================================= */
-
-.plm-project-button{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:9px;
-
-    align-self:flex-start;
-
-    margin-top:19px;
-
-    padding:
-        11px 17px;
-
-    border:
-        1px solid
-        rgba(255,255,255,.12);
-
-    border-radius:999px;
-
-    background:
-        rgba(255,255,255,.055);
-
-    color:#fff;
-
-    text-decoration:none;
-
-    font-size:9px;
-
-    font-weight:700;
-
-    transition:
-        .4s
-        cubic-bezier(.16,1,.3,1);
-
-}
-
-.plm-project-button:hover{
-
-    background:#fff;
-
-    color:#7c3aed;
-
-    border-color:#fff;
-
-    transform:
-        translateY(-3px);
-
-    box-shadow:
-        0 10px 30px
-        rgba(255,255,255,.12);
-
-}
-
-
-/* =========================================================
-   BOTTOM CTA
-========================================================= */
-
-.plm-work-bottom{
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    margin-top:60px;
-
-}
-
-.plm-work-more{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    gap:13px;
-
-    padding:
-        14px 24px;
-
-    border:
-        1px solid
-        rgba(168,85,247,.3);
-
-    border-radius:999px;
-
-    background:
-        rgba(168,85,247,.055);
-
-    color:#caa8ff;
-
-    font-size:10px;
-
-    font-weight:800;
-
-    letter-spacing:1px;
-
-    text-decoration:none;
-
-    transition:
-        .4s ease;
-
-}
-
-.plm-work-more:hover{
-
-    background:#a855f7;
-
-    color:#fff;
-
-    border-color:#a855f7;
-
-    box-shadow:
-        0 15px 40px
-        rgba(168,85,247,.25);
-
-    transform:
-        translateY(-4px);
-
-}
-
-
-/* =========================================================
-   REVEAL
-========================================================= */
-
-.plm-project{
-
-    opacity:0;
-
-    transform:
-        translateY(45px);
-
-    animation:
-        plmProjectReveal
-        .8s
-        cubic-bezier(.16,1,.3,1)
-        forwards;
-
-}
-
-.plm-project:nth-child(1){
-    animation-delay:.05s;
-}
-
-.plm-project:nth-child(2){
-    animation-delay:.12s;
-}
-
-.plm-project:nth-child(3){
-    animation-delay:.19s;
-}
-
-.plm-project:nth-child(4){
-    animation-delay:.26s;
-}
-
-.plm-project:nth-child(5){
-    animation-delay:.33s;
-}
-
-.plm-project:nth-child(6){
-    animation-delay:.40s;
-}
-
-.plm-project:nth-child(7){
-    animation-delay:.47s;
-}
-
-.plm-project:nth-child(8){
-    animation-delay:.54s;
-}
-
-.plm-project:nth-child(9){
-    animation-delay:.61s;
-}
-
-@keyframes plmProjectReveal{
-
-    to{
-
-        opacity:1;
-
-        transform:
-            translateY(0);
-
-    }
-
-}
-
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media(max-width:950px){
-
-    .plm-work{
-
-        padding:
-            105px 0
-            110px;
-
-    }
-
-    .plm-work-container{
-
-        width:
-            min(92%,760px);
-
-    }
-
-    .plm-work-header{
-
-        grid-template-columns:
-            1fr;
-
-        gap:25px;
-
-        margin-bottom:55px;
-
-    }
-
-    .plm-work-description{
-
-        margin:0;
-
-        max-width:650px;
-
-    }
-
-    .plm-project:nth-child(n){
-
-        grid-column:
-            span 6;
-
-    }
-
-    .plm-project{
-
-        min-height:
-            420px;
-
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:650px){
-
-    .plm-work{
-
-        padding:
-            80px 0
-            85px;
-
-    }
-
-    .plm-work-container{
-
-        width:
-            calc(100% - 36px);
-
-    }
-
-    .plm-work-header{
-
-        gap:20px;
-
-        margin-bottom:40px;
-
-    }
-
-    .plm-work-eyebrow{
-
-        margin-bottom:20px;
-
-        padding:
-            8px 13px;
-
-        font-size:8px;
-
-    }
-
-    .plm-work-title{
-
-        font-size:
-            clamp(44px,13vw,64px);
-
-        line-height:.9;
-
-        letter-spacing:-3px;
-
-    }
-
-    .plm-work-description{
-
-        font-size:12px;
-
-        line-height:1.75;
-
-    }
-
-
-    /* =====================================================
-       GRID
-    ====================================================== */
-
-    .plm-project-grid{
-
-        grid-template-columns:
-            1fr;
-
-        gap:13px;
-
-    }
-
-    .plm-project:nth-child(n){
-
-        grid-column:
-            span 1;
-
-    }
-
-    .plm-project{
-
-        min-height:
-            390px;
-
-        border-radius:
-            18px;
-
-    }
-
-
-    /* =====================================================
-       VISUAL
-    ====================================================== */
-
-    .plm-project-word{
-
-        left:20px;
-
-        bottom:75px;
-
-        font-size:65px;
-
-        letter-spacing:-4px;
-
-    }
-
-    .plm-project-shape{
-
-        width:105px;
-
-        height:105px;
-
-        right:35px;
-
-        top:70px;
-
-    }
-
-
-    /* =====================================================
-       OVERLAY
-    ====================================================== */
-
-    .plm-project-overlay{
-
-        padding:22px;
-
-    }
-
-    .plm-project-number{
-
-        top:21px;
-
-        left:22px;
-
-    }
-
-    .plm-project-arrow{
-
-        top:18px;
-
-        right:18px;
-
-        width:36px;
-
-        height:36px;
-
-        font-size:15px;
-
-    }
-
-
-    /* =====================================================
-       SERVICES
-    ====================================================== */
-
-    .plm-project-services{
-
-        gap:5px;
-
-        margin-bottom:12px;
-
-    }
-
-    .plm-service{
-
-        padding:
-            6px 8px;
-
-        font-size:6px;
-
-        gap:5px;
-
-    }
-
-    .plm-service svg{
-
-        width:11px;
-
-        height:11px;
-
-    }
-
-
-    /* =====================================================
-       TITLE
-    ====================================================== */
-
-    .plm-project-title{
-
-        font-size:28px;
-
-        letter-spacing:-1.5px;
-
-    }
-
-    .plm-project-description{
-
-        font-size:10px;
-
-    }
-
-    .plm-project-button{
-
-        margin-top:15px;
-
-        padding:
-            10px 14px;
-
-        font-size:8px;
-
-    }
-
-    .plm-work-bottom{
-
-        margin-top:40px;
-
-    }
-
-}
-
-
-/* =========================================================
-   SMALL PHONES
-========================================================= */
-
-@media(max-width:380px){
-
-    .plm-work{
-
-        padding:
-            70px 0
-            75px;
-
-    }
-
-    .plm-work-container{
-
-        width:
-            calc(100% - 28px);
-
-    }
-
-    .plm-work-title{
-
-        font-size:40px;
-
-    }
-
-    .plm-project{
-
-        min-height:370px;
-
-    }
-
-    .plm-project-title{
-
-        font-size:25px;
-
-    }
-
-}
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media(prefers-reduced-motion:reduce){
-
-    .plm-work *,
-    .plm-work *::before,
-    .plm-work *::after{
-
-        animation:none !important;
-
-        transition:none !important;
-
-    }
-
-}
-
-
-
-
-
-/* =========================================================
-   PALM LIGHT MEDIA — PRICING SECTION
-   LIGHT PURPLE PREMIUM VERSION
-========================================================= */
-
-:root{
-    --plm-price-bg:#eee5ff;
-    --plm-price-bg2:#e5d5ff;
-
-    --plm-purple:#8b3dff;
-    --plm-purple-dark:#6d20d8;
-    --plm-purple-light:#b86cff;
-
-    --plm-dark:#18181d;
-    --plm-dark-soft:#38313f;
-
-    --plm-muted:#666171;
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-.plm-pricing,
-.plm-pricing *{
-    box-sizing:border-box;
-}
-
-
-/* =========================================================
-   MAIN SECTION
-========================================================= */
-
-.plm-pricing{
-
-    position:relative;
-
-    width:100%;
-
-    min-height:650px;
-
-    padding:
-        105px 20px
-        110px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    overflow:hidden;
-
-    background:
-        linear-gradient(
-            135deg,
-            #f1eaff 0%,
-            #e8d9ff 48%,
-            #f3edff 100%
-        );
-
-    color:
-        var(--plm-dark);
-
-}
-
-
-/* =========================================================
-   ANIMATED GRID
-========================================================= */
-
-.plm-pricing-grid{
-
-    position:absolute;
-
-    inset:0;
-
-    pointer-events:none;
-
-    background-image:
-
-        linear-gradient(
-            rgba(107,40,180,.075) 1px,
-            transparent 1px
-        ),
-
-        linear-gradient(
-            90deg,
-            rgba(107,40,180,.075) 1px,
-            transparent 1px
-        );
-
-    background-size:
-        48px 48px;
-
-    opacity:.7;
-
-    animation:
-        pricingGridMove
-        24s
-        linear
-        infinite;
-
-}
-
-
-@keyframes pricingGridMove{
-
-    from{
-        background-position:
-            0 0,
-            0 0;
-    }
-
-    to{
-        background-position:
-            48px 96px,
-            48px 96px;
-    }
-
-}
-
-
-/* =========================================================
-   MAIN PURPLE GLOW
-========================================================= */
-
-.plm-pricing-glow{
-
-    position:absolute;
-
-    width:650px;
-
-    height:650px;
-
-    left:50%;
-
-    top:50%;
-
-    transform:
-        translate(-50%,-50%);
-
-    border-radius:50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(139,61,255,.22) 0%,
-            rgba(139,61,255,.10) 30%,
-            rgba(139,61,255,.035) 52%,
-            transparent 72%
-        );
-
-    filter:
-        blur(18px);
-
-    pointer-events:none;
-
-    animation:
-        pricingGlow
-        7s
-        ease-in-out
-        infinite
-        alternate;
-
-}
-
-
-@keyframes pricingGlow{
-
-    from{
-
-        transform:
-            translate(-50%,-50%)
-            scale(.88);
-
-        opacity:.65;
-
-    }
-
-    to{
-
-        transform:
-            translate(-50%,-50%)
-            scale(1.12);
-
-        opacity:1;
-
-    }
-
-}
-
-
-/* =========================================================
-   SECONDARY GLOW
-========================================================= */
-
-.plm-pricing-glow2{
-
-    position:absolute;
-
-    width:330px;
-
-    height:330px;
-
-    left:-120px;
-
-    bottom:-130px;
-
-    border-radius:50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(139,61,255,.17),
-            transparent 70%
-        );
-
-    filter:
-        blur(28px);
-
-    pointer-events:none;
-
-}
-
-
-/* =========================================================
-   TOP RIGHT GLOW
-========================================================= */
-
-.plm-pricing-glow3{
-
-    position:absolute;
-
-    width:260px;
-
-    height:260px;
-
-    right:-100px;
-
-    top:-80px;
-
-    border-radius:50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(184,108,255,.20),
-            transparent 70%
-        );
-
-    filter:
-        blur(25px);
-
-    pointer-events:none;
-
-}
-
-
-/* =========================================================
-   FLOATING ORBS
-========================================================= */
-
-.plm-price-orb{
-
-    position:absolute;
-
-    border-radius:50%;
-
-    background:
-        radial-gradient(
-            circle at 30% 25%,
-            rgba(255,255,255,.85),
-            rgba(184,108,255,.45) 25%,
-            rgba(139,61,255,.18) 55%,
-            transparent 72%
-        );
-
-    opacity:.75;
-
-    pointer-events:none;
-
-    animation:
-        priceOrbFloat
-        8s
-        ease-in-out
-        infinite
-        alternate;
-
-}
-
-
-.plm-price-orb.o1{
-
-    width:82px;
-
-    height:82px;
-
-    left:8%;
-
-    top:26%;
-
-}
-
-
-.plm-price-orb.o2{
-
-    width:40px;
-
-    height:40px;
-
-    right:14%;
-
-    top:22%;
-
-    animation-delay:
-        1.5s;
-
-}
-
-
-.plm-price-orb.o3{
-
-    width:56px;
-
-    height:56px;
-
-    right:8%;
-
-    bottom:19%;
-
-    animation-delay:
-        3s;
-
-}
-
-
-@keyframes priceOrbFloat{
-
-    from{
-
-        transform:
-            translate(0,0)
-            scale(.9);
-
-    }
-
-    to{
-
-        transform:
-            translate(24px,-24px)
-            scale(1.08);
-
-    }
-
-}
-
-
-/* =========================================================
-   PARTICLES
-========================================================= */
-
-.plm-price-particles{
-
-    position:absolute;
-
-    inset:0;
-
-    pointer-events:none;
-
-}
-
-
-.plm-price-particles span{
-
-    position:absolute;
-
-    width:4px;
-
-    height:4px;
-
-    border-radius:50%;
-
-    background:
-        var(--plm-purple);
-
-    box-shadow:
-        0 0 12px
-        rgba(139,61,255,.65);
-
-    opacity:.35;
-
-    animation:
-        priceParticle
-        5s
-        ease-in-out
-        infinite
-        alternate;
-
-}
-
-
-.plm-price-particles span:nth-child(1){
-    left:18%;
-    top:24%;
-}
-
-.plm-price-particles span:nth-child(2){
-    left:29%;
-    top:72%;
-    animation-delay:1s;
-}
-
-.plm-price-particles span:nth-child(3){
-    right:24%;
-    top:30%;
-    animation-delay:2s;
-}
-
-.plm-price-particles span:nth-child(4){
-    right:19%;
-    bottom:27%;
-    animation-delay:3s;
-}
-
-.plm-price-particles span:nth-child(5){
-    left:43%;
-    top:17%;
-    animation-delay:1.5s;
-}
-
-.plm-price-particles span:nth-child(6){
-    left:58%;
-    bottom:18%;
-    animation-delay:2.5s;
-}
-
-
-@keyframes priceParticle{
-
-    from{
-
-        transform:
-            translateY(0)
-            scale(.7);
-
-        opacity:.2;
-
-    }
-
-    to{
-
-        transform:
-            translateY(-18px)
-            scale(1.3);
-
-        opacity:.8;
-
-    }
-
-}
-
-
-/* =========================================================
-   CONTENT
-========================================================= */
-
-.plm-pricing-container{
-
-    position:relative;
-
-    z-index:5;
-
-    width:
-        min(1050px,100%);
-
-    margin:auto;
-
-    text-align:center;
-
-}
-
-
-/* =========================================================
-   BADGE
-========================================================= */
-
-.plm-pricing-badge{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    padding:
-        7px 17px;
-
-    border:
-        1px solid
-        rgba(139,61,255,.38);
-
-    border-radius:50px;
-
-    background:
-        rgba(139,61,255,.09);
-
-    color:
-        #7025d5;
-
-    font-size:10px;
-
-    font-weight:700;
-
-    letter-spacing:1px;
-
-    text-transform:uppercase;
-
-    box-shadow:
-        0 0 25px
-        rgba(139,61,255,.08);
-
-}
-
-
-.plm-pricing-badge::before{
-
-    content:"";
-
-    width:5px;
-
-    height:5px;
-
-    margin-right:8px;
-
-    border-radius:50%;
-
-    background:
-        var(--plm-purple);
-
-    box-shadow:
-        0 0 10px
-        var(--plm-purple);
-
-}
-
-
-/* =========================================================
-   KICKER
-========================================================= */
-
-.plm-pricing-kicker{
-
-    margin-top:28px;
-
-    color:
-        #55505f;
-
-    font-size:
-        clamp(15px,2vw,19px);
-
-    font-weight:500;
-
-    letter-spacing:
-        -.3px;
-
-}
-
-
-/* =========================================================
-   PRICE DISPLAY
-========================================================= */
-
-.plm-price-display{
-
-    position:relative;
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    margin:
-        5px auto 0;
-
-    padding:
-        0 30px;
-
-}
-
-
-/* =========================================================
-   OMR
-========================================================= */
-
-.plm-currency{
-
-    align-self:flex-start;
-
-    margin-top:42px;
-
-    margin-right:15px;
-
-    color:
-        var(--plm-purple);
-
-    font-size:
-        clamp(27px,4vw,48px);
-
-    line-height:1;
-
-    font-weight:700;
-
-    letter-spacing:
-        -1.5px;
-
-}
-
-
-/* =========================================================
-   49
-========================================================= */
-
-.plm-price-number{
-
-    position:relative;
-
-    font-size:
-        clamp(125px,18vw,220px);
-
-    line-height:
-        .82;
-
-    letter-spacing:
-        -10px;
-
-    font-weight:
-        800;
-
-    color:
-        #18181d;
-
-    text-shadow:
-        0 0 1px #18181d,
-        0 15px 45px
-        rgba(139,61,255,.13);
-
-}
-
-
-/* =========================================================
-   PRICE SHINE
-========================================================= */
-
-.plm-price-number::after{
-
-    content:"49";
-
-    position:absolute;
-
-    inset:0;
-
-    color:
-        transparent;
-
-    background:
-        linear-gradient(
-            105deg,
-            transparent 35%,
-            rgba(255,255,255,.55) 48%,
-            transparent 60%
-        );
-
-    background-size:
-        250% 100%;
-
-    background-position:
-        200% 0;
-
-    -webkit-background-clip:text;
-
-    background-clip:text;
-
-    animation:
-        priceShine
-        5s
-        ease-in-out
-        infinite;
-
-}
-
-
-@keyframes priceShine{
-
-    0%,
-    55%{
-
-        background-position:
-            200% 0;
-
+@media (max-width: 1000px) {
+    .plm-dark {
+        padding: 105px 0 110px;
     }
-
-    75%,
-    100%{
-
-        background-position:
-            -50% 0;
 
+    .plm-head {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-bottom: 55px;
     }
-
-}
-
-
-/* =========================================================
-   PURPLE UNDERLINE
-========================================================= */
-
-.plm-price-line{
-
-    position:relative;
-
-    width:
-        min(540px,75vw);
-
-    height:4px;
-
-    margin:
-        20px auto 0;
-
-    border-radius:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--plm-purple),
-            var(--plm-purple-light),
-            var(--plm-purple),
-            transparent
-        );
-
-    box-shadow:
-        0 0 16px
-        rgba(139,61,255,.55);
-
-    transform:
-        rotate(-1deg);
-
-}
-
-
-/* =========================================================
-   LINE LIGHT
-========================================================= */
-
-.plm-price-line::after{
-
-    content:"";
-
-    position:absolute;
-
-    left:0;
-
-    top:-7px;
-
-    width:70px;
-
-    height:18px;
-
-    border-radius:50%;
-
-    background:
-        rgba(184,108,255,.45);
-
-    filter:
-        blur(8px);
-
-    animation:
-        priceLineMove
-        3.5s
-        ease-in-out
-        infinite;
-
-}
-
-
-@keyframes priceLineMove{
 
-    0%{
-
-        left:0;
-
-        opacity:0;
-
+    .plm-head-text {
+        max-width: 500px;
+        margin: 0;
     }
-
-    20%{
 
-        opacity:1;
-
+    .plm-case {
+        grid-template-columns: 1fr;
+        min-height: 0;
     }
-
-    80%{
 
-        opacity:1;
-
+    .plm-case-stage {
+        order: -1;
+        padding: 44px 0 44px 36px;
     }
-
-    100%{
 
-        left:100%;
-
-        opacity:0;
-
+    .plm-case-phone {
+        right: 28px;
+        bottom: 26px;
     }
-
-}
-
-
-/* =========================================================
-   SUBTITLE
-========================================================= */
-
-.plm-price-subtitle{
-
-    margin-top:24px;
-
-    color:
-        #666171;
-
-    font-size:13px;
-
-    line-height:1.7;
-
-}
-
-
-.plm-price-subtitle strong{
-
-    color:
-        #38313f;
-
-    font-weight:600;
-
-}
-
-
-/* =========================================================
-   CTA BUTTON
-========================================================= */
-
-.plm-pricing-button{
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    gap:12px;
-
-    margin-top:32px;
-
-    padding:
-        15px 26px;
-
-    min-width:215px;
-
-    border:
-        1px solid
-        rgba(139,61,255,.55);
-
-    border-radius:50px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #8b3dff,
-            #7519e9
-        );
-
-    color:#fff;
-
-    text-decoration:none;
-
-    font-size:11px;
-
-    font-weight:700;
-
-    transition:
-        .35s
-        cubic-bezier(.16,1,.3,1);
-
-    box-shadow:
-        0 12px 35px
-        rgba(139,61,255,.22);
-
-}
-
-
-.plm-pricing-button-arrow{
-
-    font-size:17px;
-
-    transition:.35s;
-
-}
-
-
-.plm-pricing-button:hover{
-
-    background:#18181d;
-
-    color:#fff;
-
-    transform:
-        translateY(-4px);
-
-    box-shadow:
-        0 18px 45px
-        rgba(139,61,255,.35);
-
-}
-
-
-.plm-pricing-button:hover
-.plm-pricing-button-arrow{
 
-    transform:
-        translateX(5px);
-
-}
-
-
-/* =========================================================
-   NOTE
-========================================================= */
-
-.plm-pricing-note{
-
-    margin-top:15px;
-
-    color:
-        #777080;
-
-    font-size:9px;
-
-}
-
-
-/* =========================================================
-   DECORATIVE CORNERS
-========================================================= */
-
-.plm-price-corner{
-
-    position:absolute;
-
-    width:80px;
-
-    height:80px;
-
-    border-color:
-        rgba(139,61,255,.20);
-
-    border-style:solid;
-
-    pointer-events:none;
-
-}
-
-
-.plm-price-corner.c1{
-
-    left:7%;
-
-    top:15%;
-
-    border-width:
-        1px 0 0 1px;
-
-}
-
-
-.plm-price-corner.c2{
-
-    right:7%;
-
-    bottom:15%;
-
-    border-width:
-        0 1px 1px 0;
-
-}
-
-
-/* =========================================================
-   TABLET
-========================================================= */
-
-@media(max-width:800px){
-
-    .plm-pricing{
-
-        min-height:
-            580px;
-
-        padding:
-            90px 20px
-            95px;
-
+    .plm-case-info {
+        gap: 26px;
+        padding: 34px 36px 38px;
     }
-
-
-    .plm-price-orb.o1{
 
-        left:2%;
-
-        width:65px;
-        height:65px;
-
+    .plm-case-text {
+        max-width: 520px;
     }
-
-
-    .plm-price-orb.o2{
 
-        right:5%;
-
+    .plm-approach-row {
+        grid-template-columns: 50px minmax(0, 1fr);
+        gap: 20px;
     }
-
-
-    .plm-price-orb.o3{
-
-        right:2%;
 
-        width:45px;
-        height:45px;
-
+    .plm-approach-row h3 {
+        max-width: none;
     }
-
-
-    .plm-price-corner{
-
-        width:50px;
 
-        height:50px;
-
+    .plm-approach-row p,
+    .plm-approach-row ul {
+        grid-column: 2;
     }
 
+    .plm-approach-cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:600px){
-
-    .plm-pricing{
-
-        min-height:
-            540px;
-
-        padding:
-            75px 15px
-            85px;
 
+@media (max-width: 640px) {
+    .plm-dark {
+        padding: 80px 0 85px;
     }
 
-
-    .plm-pricing-glow{
-
-        width:430px;
-
-        height:430px;
-
+    .plm-dark-container {
+        width: calc(100% - 36px);
     }
-
-
-    .plm-pricing-kicker{
-
-        margin-top:22px;
-
-        font-size:14px;
 
+    .plm-head-title {
+        font-size: clamp(34px, 10.6vw, 64px);
     }
 
-
-    .plm-price-display{
-
-        padding:
-            0 10px;
-
+    .plm-case {
+        margin-bottom: 18px;
+        border-radius: 18px;
     }
-
-
-    .plm-currency{
-
-        margin-top:27px;
-
-        margin-right:9px;
-
-        font-size:28px;
 
+    .plm-case-stage {
+        padding: 26px 0 34px 22px;
     }
 
-
-    .plm-price-number{
-
-        font-size:
-            clamp(
-                110px,
-                32vw,
-                160px
-            );
-
-        letter-spacing:
-            -6px;
-
+    .plm-case-browser {
+        border-radius: 10px;
     }
-
-
-    .plm-price-line{
-
-        width:
-            82vw;
-
-        height:3px;
 
-        margin-top:16px;
-
+    .plm-case-bar {
+        gap: 4px;
+        padding: 7px 9px;
     }
-
-
-    .plm-price-subtitle{
-
-        max-width:300px;
 
-        margin:
-            20px auto 0;
-
-        font-size:11px;
-
+    .plm-case-bar i {
+        width: 5px;
+        height: 5px;
     }
-
-
-    .plm-pricing-button{
 
-        margin-top:27px;
-
-        padding:
-            14px 22px;
-
+    .plm-case-phone {
+        right: 14px;
+        bottom: 16px;
+        border-width: 3px;
+        border-radius: 14px;
     }
-
-
-    .plm-price-orb.o1{
-
-        width:45px;
-
-        height:45px;
-
-        left:3%;
-
-        top:20%;
 
+    .plm-case-phone img {
+        border-radius: 11px;
     }
 
-
-    .plm-price-orb.o2{
-
-        width:25px;
-
-        height:25px;
-
-        right:5%;
-
-        top:20%;
-
+    .plm-case-info {
+        gap: 20px;
+        padding: 26px 22px 28px;
     }
-
-
-    .plm-price-orb.o3{
 
-        width:35px;
-
-        height:35px;
-
-        right:4%;
-
-        bottom:18%;
-
+    .plm-case h3 {
+        font-size: 34px;
+        margin-bottom: 14px;
     }
 
-
-    .plm-price-corner{
+    .plm-approach-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 34px 0;
+    }
 
-        display:none;
+    .plm-approach-row p,
+    .plm-approach-row ul {
+        grid-column: auto;
+    }
 
+    .plm-approach-cta ul {
+        flex-direction: column;
     }
 
+    .plm-pricing-button {
+        width: 100%;
+        padding: 18px 20px;
+    }
 }
 
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media(prefers-reduced-motion:reduce){
-
-    .plm-pricing-grid,
-    .plm-pricing-glow,
-    .plm-price-orb,
-    .plm-price-particles span,
-    .plm-price-number::after,
-    .plm-price-line::after{
-
-        animation:none !important;
-
+@media (prefers-reduced-motion: reduce) {
+    .plm-case-browser,
+    .plm-case-phone,
+    .plm-pricing-button {
+        transition: none;
     }
-
 }
-
-
-
 
 
 /* =========================================================
@@ -19474,117 +17178,8 @@ body{
 
 /* =========================================================
    MEET OUR TEAM SECTION
-   Shares its header scale, colours and card style with
-   .plm-work and .plm-why.
+   Uses the shared dark section shell and header.
 ========================================================= */
-
-.plm-team,
-.plm-team * {
-    box-sizing: border-box;
-}
-
-.plm-team {
-    position: relative;
-    width: 100%;
-    padding: 135px 0 140px;
-    overflow: hidden;
-    background: linear-gradient(180deg, #171922 0%, #1b1e2b 50%, #171922 100%);
-    color: #fff;
-}
-
-.plm-team-grid-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(168, 85, 247, .045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(168, 85, 247, .045) 1px, transparent 1px);
-    background-size: 70px 70px;
-    opacity: .7;
-    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 85%);
-    mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 20%, transparent 85%);
-}
-
-.plm-team-orb {
-    position: absolute;
-    width: 800px;
-    height: 800px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(circle at center, rgba(139, 61, 255, .14) 0%, transparent 70%);
-}
-
-.plm-team-orb-1 {
-    top: -10%;
-    left: -400px;
-}
-
-.plm-team-orb-2 {
-    right: -400px;
-    bottom: -10%;
-}
-
-.plm-team-container {
-    position: relative;
-    z-index: 5;
-    width: min(1280px, calc(100% - 80px));
-    margin: 0 auto;
-}
-
-/* Header */
-.plm-team-header {
-    display: grid;
-    grid-template-columns: 1fr .75fr;
-    gap: 70px;
-    align-items: end;
-    margin-bottom: 75px;
-}
-
-.plm-team-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 25px;
-    padding: 9px 15px;
-    border: 1px solid rgba(168, 85, 247, .25);
-    border-radius: 999px;
-    background: rgba(168, 85, 247, .06);
-    color: #b990ff;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.plm-team-eyebrow span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #a855f7;
-    box-shadow: 0 0 15px rgba(168, 85, 247, .9);
-}
-
-.plm-team-title {
-    margin: 0;
-    font-size: clamp(58px, 8vw, 108px);
-    line-height: .83;
-    letter-spacing: -6px;
-    font-weight: 900;
-}
-
-.plm-team-title span {
-    display: block;
-    color: #a855f7;
-    text-shadow: 0 0 55px rgba(168, 85, 247, .2);
-}
-
-.plm-team-description {
-    max-width: 500px;
-    margin: 0 0 7px auto;
-    color: var(--plm-muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
 
 /* Cards */
 .plm-team-grid {
@@ -19695,36 +17290,12 @@ body{
 }
 
 @media (max-width: 1000px) {
-    .plm-team-header {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        margin-bottom: 55px;
-    }
-
-    .plm-team-description {
-        margin: 0;
-    }
-
     .plm-team-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 640px) {
-    .plm-team {
-        padding: 90px 0;
-    }
-
-    .plm-team-container {
-        width: calc(100% - 36px);
-    }
-
-    .plm-team-title {
-        font-size: clamp(40px, 13vw, 64px);
-        line-height: .9;
-        letter-spacing: -3px;
-    }
-
     .plm-team-grid {
         gap: 12px;
     }
@@ -19797,240 +17368,3 @@ body{
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(139, 61, 255, 0.25);
 }
-
-
-/* =========================================================
-   CUSTOM SOLUTIONS SECTION STYLES (BESPOKE PILLARS)
-========================================================= */
-
-.plm-custom-title {
-  margin: 20px 0 14px;
-  font-size: clamp(34px, 4.4vw, 56px);
-  line-height: 1.08;
-  font-weight: 850;
-  color: #161224;
-  letter-spacing: -1.6px;
-}
-
-.plm-custom-title span {
-  color: #7c3aed;
-  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 50%, #c026d3 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.plm-custom-subtitle {
-  margin: 0 auto 44px auto;
-  max-width: 680px;
-  color: #4f495e;
-  font-size: 15.5px;
-  line-height: 1.65;
-  font-weight: 500;
-}
-
-.plm-custom-features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 45px;
-  text-align: left;
-}
-
-.plm-custom-feature-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(250, 244, 255, 0.78) 100%
-  );
-  border: 1px solid rgba(139, 61, 255, 0.2);
-  border-radius: 24px;
-  padding: 30px 26px 28px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow:
-    0 16px 40px rgba(124, 58, 237, 0.08),
-    0 2px 6px rgba(0, 0, 0, 0.03);
-  overflow: hidden;
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.plm-custom-feature-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3.5px;
-  background: linear-gradient(90deg, #7c3aed, #a855f7, #ec4899);
-  opacity: 0;
-  transform: scaleX(0.7);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.plm-custom-feature-card:hover {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(139, 61, 255, 0.5);
-  transform: translateY(-8px);
-  box-shadow:
-    0 24px 60px rgba(124, 58, 237, 0.2),
-    0 0 30px rgba(168, 85, 247, 0.15);
-}
-
-.plm-custom-feature-card:hover::before {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-.plm-custom-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 22px;
-}
-
-.plm-custom-card-tag {
-  display: inline-flex;
-  align-items: center;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: #7c3aed;
-  background: rgba(124, 58, 237, 0.09);
-  border: 1px solid rgba(124, 58, 237, 0.22);
-  padding: 6px 12px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-
-.plm-custom-feature-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(168, 85, 247, 0.06));
-  border: 1px solid rgba(124, 58, 237, 0.28);
-  color: #7c3aed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.12);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  flex-shrink: 0;
-}
-
-.plm-custom-feature-icon svg {
-  width: 23px;
-  height: 23px;
-  stroke: #7c3aed;
-  transition: all 0.4s ease;
-}
-
-.plm-custom-feature-card:hover .plm-custom-feature-icon {
-  background: linear-gradient(135deg, #7c3aed, #9333ea);
-  border-color: #7c3aed;
-  color: #ffffff;
-  transform: scale(1.1) rotate(4deg);
-  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);
-}
-
-.plm-custom-feature-card:hover .plm-custom-feature-icon svg {
-  stroke: #ffffff;
-}
-
-.plm-custom-feature-card h4 {
-  margin: 0 0 11px 0;
-  color: #161224;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  line-height: 1.25;
-}
-
-.plm-custom-feature-card p {
-  margin: 0 0 20px 0;
-  color: #524d61;
-  font-size: 13.5px;
-  line-height: 1.62;
-  flex-grow: 1;
-}
-
-.plm-custom-card-list {
-  list-style: none;
-  margin: 0;
-  padding: 18px 0 0 0;
-  border-top: 1px solid rgba(139, 61, 255, 0.13);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.plm-custom-card-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.8px;
-  font-weight: 650;
-  color: #272038;
-}
-
-.plm-check-icon {
-  width: 17px;
-  height: 17px;
-  color: #7c3aed;
-  background: rgba(124, 58, 237, 0.12);
-  border-radius: 50%;
-  padding: 2.5px;
-  flex-shrink: 0;
-}
-
-/* =========================================================
-   TRUST GUARANTEES
-========================================================= */
-
-.plm-pricing-guarantees {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px 30px;
-  margin-top: 24px;
-}
-
-.plm-guarantee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #5d5570;
-}
-
-.plm-guarantee-item svg {
-  width: 15px;
-  height: 15px;
-  stroke: #7c3aed;
-  flex-shrink: 0;
-}
-
-@media (max-width: 980px) {
-  .plm-custom-features {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    max-width: 620px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .plm-pricing-guarantees {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
-
-
-
-
-
