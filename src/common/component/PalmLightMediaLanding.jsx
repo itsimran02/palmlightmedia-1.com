@@ -4815,52 +4815,53 @@ export default function PalmLightMediaLanding() {
 
 
         {/* =========================================================
-             MEET OUR TEAM SECTION (STATIC 4-COLUMN GRID)
+             MEET OUR TEAM SECTION
         ========================================================= */}
         <section className="plm-team" id="team">
 
             {/* BACKGROUND */}
             <div className="plm-team-grid-bg"></div>
-            <div className="plm-team-orb"></div>
+            <div className="plm-team-orb plm-team-orb-1"></div>
+            <div className="plm-team-orb plm-team-orb-2"></div>
 
             <div className="plm-team-container">
 
                 {/* HEADER */}
-                <div className="plm-team-header-wrapper">
-                    <div className="plm-team-header">
-                        <div className="plm-team-badge">
+                <header className="plm-team-header">
+                    <div>
+                        <div className="plm-team-eyebrow">
+                            <span></span>
                             OUR TEAM
                         </div>
 
-                        <h2>
-                            Meet The Minds <span>Behind Palmlight Media.</span>
+                        <h2 className="plm-team-title">
+                            MEET THE <span>MINDS.</span>
                         </h2>
-
-                        <p>
-                            A dedicated team of growth strategists, full-stack developers, mobile engineers, and e-commerce experts driving digital transformation.
-                        </p>
                     </div>
-                </div>
 
-                {/* ALL 4 MEMBERS IN 1 LINE (STATIC GRID, NO ANIMATION) */}
+                    <p className="plm-team-description">
+                        The growth strategists, full-stack developers, mobile engineers and e-commerce experts behind Palmlight Media.
+                    </p>
+                </header>
+
+                {/* MEMBERS */}
                 <div className="plm-team-grid">
                     {teamMembers.map((member, idx) => (
-                        <article className="plm-team-card" key={`team-member-${idx}`}>
-                            <div className="plm-team-image-wrap">
-                                <img 
-                                    src={member.image} 
-                                    alt={`${member.name} - ${member.role}`} 
-                                    className="plm-team-image"
+                        <article className="plm-team-card" key={member.name}>
+                            <div className="plm-team-photo">
+                                <img
+                                    src={member.image}
+                                    alt={`${member.name}, ${member.role}`}
                                     loading="lazy"
                                 />
-                                <div className="plm-team-card-overlay"></div>
+                                <span className="plm-team-number" aria-hidden="true">
+                                    {String(idx + 1).padStart(2, "0")}<span> / {String(teamMembers.length).padStart(2, "0")}</span>
+                                </span>
                             </div>
 
-                            <div className="plm-team-card-content">
-                                <h3 className="plm-team-name">{member.name}</h3>
-                                <div className="plm-team-pill">
-                                    {member.role}
-                                </div>
+                            <div className="plm-team-info">
+                                <h3>{member.name}</h3>
+                                <p>{member.role}</p>
                             </div>
                         </article>
                     ))}
