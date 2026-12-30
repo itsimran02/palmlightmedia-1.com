@@ -12153,7 +12153,10 @@ body{
         border-color: #8b3dff;
         background: rgba(139, 61, 255, .16);
     }
+}
 
+/* Desktop only: on phones and tablets the images stay centred */
+@media (hover: hover) and (min-width: 1001px) {
     .plm-case:hover .plm-case-browser {
         transform: translateX(-10px);
     }
