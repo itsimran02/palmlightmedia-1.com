@@ -12166,7 +12166,7 @@ body{
 @media (min-width: 1001px) and (min-height: 760px) {
     .plm-case {
         position: sticky;
-        top: calc(108px + var(--i) * 10px);
+        top: calc(106px + var(--i) * 7px);
     }
 }
 
@@ -12304,12 +12304,16 @@ body{
 
     .plm-case-stage {
         order: -1;
-        padding: 44px 0 44px 36px;
+        padding: 44px 36px;
+    }
+
+    .plm-case-browser {
+        margin-right: 0;
     }
 
     .plm-case-phone {
-        right: 28px;
-        bottom: 26px;
+        right: 54px;
+        bottom: 24px;
     }
 
     .plm-case-info {
@@ -12360,7 +12364,7 @@ body{
     }
 
     .plm-case-stage {
-        padding: 26px 0 34px 22px;
+        padding: 22px 18px 30px;
     }
 
     .plm-case-browser {
@@ -12378,8 +12382,8 @@ body{
     }
 
     .plm-case-phone {
-        right: 14px;
-        bottom: 16px;
+        right: 30px;
+        bottom: 14px;
         border-width: 3px;
         border-radius: 14px;
     }
@@ -17291,29 +17295,16 @@ body{
 
 @media (max-width: 640px) {
     .plm-team-grid {
-        gap: 12px;
-    }
-
-    .plm-team-number {
-        top: 14px;
-        left: 14px;
-    }
-
-    .plm-team-number span {
-        display: none;
-    }
-
-    .plm-team-info {
-        padding: 16px 14px 18px;
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .plm-team-info h3 {
-        font-size: 18px;
-        letter-spacing: -.5px;
+        font-size: 24px;
     }
 
     .plm-team-info p {
-        font-size: 12px;
+        font-size: 14px;
     }
 }
 

@@ -634,6 +634,33 @@ li {
   }
 }
 
+/* Phones: icon only, so keep it a true circle with a soft shadow */
+@media (max-width: 650px) {
+  .plm-sticky-whatsapp {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .plm-sticky-whatsapp .plm-wa-icon {
+    background: none;
+    box-shadow: none;
+  }
+
+  .plm-sticky-whatsapp .plm-wa-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .plm-sticky-whatsapp .plm-wa-pulse,
+  .plm-sticky-whatsapp .plm-wa-text {
+    display: none;
+  }
+}
+
 /* =========================================================
    HERO FLOATING LAPTOP SHOWCASE
 ========================================================= */

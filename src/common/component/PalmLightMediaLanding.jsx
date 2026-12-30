@@ -68,6 +68,24 @@ export default function PalmLightMediaLanding() {
       url: "https://freewebing.com/",
       image: "freewebing",
       accent: "#1f6bff"
+    },
+    {
+      name: "Book Calistoga",
+      field: "Wine tourism",
+      place: "Napa Valley, USA",
+      text: "Booking site for private wine tours, mud bath days and designated drivers around Calistoga.",
+      url: "http://bookcalistoga.com/",
+      image: "bookcalistoga",
+      accent: "#5f8f8a"
+    },
+    {
+      name: "Book Yountville",
+      field: "Wine tourism",
+      place: "Napa Valley, USA",
+      text: "Booking site for private wine tours, food and wine walks and designated drivers around Yountville.",
+      url: "https://bookyountville.com/",
+      image: "bookyountville",
+      accent: "#5d8f3f"
     }
   ];
 
@@ -4047,7 +4065,7 @@ export default function PalmLightMediaLanding() {
             </div>
 
             <p className="plm-head-text">
-                Six websites, all live right now. Open any of them and have a look around.
+                Eight websites, all live right now. Open any of them and have a look around.
             </p>
         </header>
 
@@ -4073,7 +4091,7 @@ export default function PalmLightMediaLanding() {
                         </div>
 
                         <a className="plm-case-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.name} website`}>
-                            {project.url.replace("https://", "").replace("/", "")}
+                            {new URL(project.url).hostname}
                             <span aria-hidden="true">↗</span>
                         </a>
                     </div>
